@@ -1,5 +1,6 @@
 package vendingmachine.controller;
 
+import vendingmachine.domain.Product;
 import vendingmachine.domain.SmallChange;
 import vendingmachine.view.InputView;
 import vendingmachine.view.OutputView;
@@ -11,7 +12,11 @@ public class VendingMachineController {
 
     public void run() {
         SmallChange smallChange = readSmallChangeTry();
+
         outputView.printPossessionCoin(smallChange);
+
+        Product product = readProductTry();
+
 
     }
 
@@ -19,6 +24,16 @@ public class VendingMachineController {
         while (true) {
             try {
                 return inputView.readSmallChange();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private Product readProductTry() {
+        while (true) {
+            try {
+                return inputView.readProduct();
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
