@@ -8,7 +8,7 @@ public class VendingMachineService {
     public int getMinProductPrice(List<Product> products) {
         int minProductPrice = -1;
         for (Product product : products) {
-            if (minProductPrice > product.getPrice()) {
+            if (minProductPrice < product.getPrice()) {
                 minProductPrice = product.getPrice();
             }
         }

@@ -19,7 +19,7 @@ public enum Coin {
         this.amount = amount;
     }
 
-    public static int printCoinAmount(int index) {
+    public static int readCoinAmount(int index) {
         for (Coin coin : values()) {
             if (coin.number == index) {
                 return coin.amount;

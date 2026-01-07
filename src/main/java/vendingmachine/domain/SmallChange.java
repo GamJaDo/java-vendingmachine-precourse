@@ -33,4 +33,16 @@ public class SmallChange {
     public List<Integer> getCoins() {
         return coins;
     }
+
+    public void printSmallChange(int inputMoney) {
+        for (int i=0; i<coins.size(); i++) {
+            if (coins.get(i) * Coin.readCoinAmount(i+1) == 0) {
+                continue;
+            }
+            while (coins.get(i) * Coin.readCoinAmount(i+1) > inputMoney) {
+                coins.set(i, coins.get(i) - 1);
+            }
+            System.out.println(Coin.readCoinAmount(i+1) + "원 - " + coins.get(i) + "개");
+        }
+    }
 }

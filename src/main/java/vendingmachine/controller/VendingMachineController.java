@@ -24,15 +24,14 @@ public class VendingMachineController {
 
         InputMoney inputMoney = readInputMoneyTry();
 
-        outputView.printInputMoney(inputMoney);
-        while (inputMoney.getAmount() > minProductPrice) {
-            if (vendingMachineService.outStocks(products)) {
+        while (true) {
+            outputView.printInputMoney(inputMoney);
+            if (inputMoney.getAmount() < minProductPrice || vendingMachineService.outStocks(products)) {
                 break;
             }
-
             buyProductTry(inputMoney, products);
         }
-
+        outputView.printSmallChange(smallChange, inputMoney);
     }
 
     private SmallChange readSmallChangeTry() {
