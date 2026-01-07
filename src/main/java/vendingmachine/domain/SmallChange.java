@@ -1,9 +1,11 @@
 package vendingmachine.domain;
 
+import java.util.List;
+
 public class SmallChange {
 
     private final int smallChange;
-    private final int[] coins;
+    private final List<Integer> coins;
 
     public SmallChange(String inputSmallChange) {
         validateDigit(inputSmallChange);
@@ -13,7 +15,7 @@ public class SmallChange {
     }
 
     private void validateDigit(String inputSmallChange) {
-        if (inputSmallChange.matches("\\d+")) {
+        if (!inputSmallChange.matches("\\d+")) {
             throw new IllegalArgumentException("[ERROR] 금액은 숫자여야 합니다.");
         }
     }
@@ -28,7 +30,7 @@ public class SmallChange {
         return smallChange;
     }
 
-    public int[] getCoins() {
+    public List<Integer> getCoins() {
         return coins;
     }
 }

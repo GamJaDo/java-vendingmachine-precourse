@@ -1,19 +1,17 @@
 package vendingmachine.controller;
 
-import camp.nextstep.edu.missionutils.Randoms;
-import java.util.ArrayList;
-import java.util.Arrays;
-import vendingmachine.domain.Coin;
 import vendingmachine.domain.SmallChange;
 import vendingmachine.view.InputView;
+import vendingmachine.view.OutputView;
 
 public class VendingMachineController {
 
     private final InputView inputView = new InputView();
+    private final OutputView outputView = new OutputView();
 
     public void run() {
-        //SmallChange smallChange = readSmallChangeTry();
-
+        SmallChange smallChange = readSmallChangeTry();
+        outputView.printPossessionCoin(smallChange);
 
     }
 
