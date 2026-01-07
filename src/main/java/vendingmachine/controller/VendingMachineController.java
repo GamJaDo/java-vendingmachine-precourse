@@ -1,6 +1,7 @@
 package vendingmachine.controller;
 
 import java.util.List;
+import vendingmachine.domain.InputMoney;
 import vendingmachine.domain.Product;
 import vendingmachine.domain.SmallChange;
 import vendingmachine.view.InputView;
@@ -17,7 +18,7 @@ public class VendingMachineController {
         outputView.printPossessionCoin(smallChange);
 
         List<Product> products = readProductsTry();
-
+        InputMoney inputMoney = readInputMoneyTry();
     }
 
     private SmallChange readSmallChangeTry() {
@@ -34,6 +35,16 @@ public class VendingMachineController {
         while (true) {
             try {
                 return inputView.readProducts();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private InputMoney readInputMoneyTry() {
+        while (true) {
+            try {
+                return inputView.readInputMoney();
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }

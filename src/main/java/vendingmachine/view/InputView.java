@@ -2,6 +2,7 @@ package vendingmachine.view;
 
 import java.util.ArrayList;
 import java.util.List;
+import vendingmachine.domain.InputMoney;
 import vendingmachine.domain.Product;
 import vendingmachine.domain.SmallChange;
 import camp.nextstep.edu.missionutils.Console;
@@ -11,7 +12,6 @@ public class InputView {
     public SmallChange readSmallChange() {
         System.out.println("자판기가 보유하고 있는 금액을 입력해 주세요.");
         String inputSmallChange = Console.readLine();
-
         return new SmallChange(inputSmallChange);
     }
 
@@ -32,6 +32,12 @@ public class InputView {
                 Integer.parseInt(product[2])));
         }
         return products;
+    }
+
+    public InputMoney readInputMoney() {
+        System.out.println("\n투입 금액을 입력해 주세요.");
+        String inputMoney = Console.readLine();
+        return new InputMoney(inputMoney);
     }
 
     private void validateHasSemicolon(String inputProduct) {
