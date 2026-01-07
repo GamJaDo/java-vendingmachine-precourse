@@ -6,8 +6,11 @@ import vendingmachine.domain.InputMoney;
 import vendingmachine.domain.Product;
 import vendingmachine.domain.SmallChange;
 import camp.nextstep.edu.missionutils.Console;
+import vendingmachine.service.VendingMachineService;
 
 public class InputView {
+
+    VendingMachineService vendingMachineService = new VendingMachineService();
 
     public SmallChange readSmallChange() {
         System.out.println("자판기가 보유하고 있는 금액을 입력해 주세요.");
@@ -38,6 +41,12 @@ public class InputView {
         System.out.println("\n투입 금액을 입력해 주세요.");
         String inputMoney = Console.readLine();
         return new InputMoney(inputMoney);
+    }
+
+    public void buyProduct(InputMoney inputMoney, List<Product> products) {
+        System.out.println("구매할 상품명을 입력해 주세요.");
+        String productName = Console.readLine();
+        int productPrice = vendingMachineService.existenceProduct(productName, products);
     }
 
     private void validateHasSemicolon(String inputProduct) {

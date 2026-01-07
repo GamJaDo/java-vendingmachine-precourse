@@ -2,6 +2,7 @@ package vendingmachine.view;
 
 import java.util.List;
 import vendingmachine.domain.Coin;
+import vendingmachine.domain.InputMoney;
 import vendingmachine.domain.SmallChange;
 
 public class OutputView {
@@ -13,5 +14,9 @@ public class OutputView {
         for (int i=0; i<coins.size(); i++) {
             System.out.println(Coin.printCoinAmount(i+1) + "원 - " + coins.get(i) + "개");
         }
+    }
+
+    public void printInputMoney(InputMoney inputMoney) {
+        System.out.println("\n투입 금액: " + inputMoney.getAmount() + "원");
     }
 }

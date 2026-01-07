@@ -2,7 +2,7 @@ package vendingmachine.domain;
 
 public class InputMoney {
 
-    private final int amount;
+    private int amount;
 
     public InputMoney(String amount) {
         validateDigit(amount);
@@ -24,5 +24,9 @@ public class InputMoney {
 
     public int getAmount() {
         return amount;
+    }
+
+    public void decreaseAmount(int productPrice) {
+        this.amount -= productPrice;
     }
 }
