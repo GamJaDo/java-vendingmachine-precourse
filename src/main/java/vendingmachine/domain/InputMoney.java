@@ -6,12 +6,23 @@ public class InputMoney {
 
     public InputMoney(String amount) {
         validateDigit(amount);
+        validatePositive(Integer.parseInt(amount));
         this.amount = Integer.parseInt(amount);
     }
 
-    private void validateDigit(String inputSmallChange) {
-        if (!inputSmallChange.matches("\\d+")) {
+    private void validateDigit(String amount) {
+        if (!amount.matches("\\d+")) {
             throw new IllegalArgumentException("[ERROR] 금액은 숫자여야 합니다.");
         }
+    }
+
+    private void validatePositive(int amount) {
+        if (amount < 1) {
+            throw new IllegalArgumentException("[ERROR] 금액은 양수여야 합니다.");
+        }
+    }
+
+    public int getAmount() {
+        return amount;
     }
 }
