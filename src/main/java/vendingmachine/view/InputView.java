@@ -27,6 +27,7 @@ public class InputView {
             String parseDivision = parseSquareBrackets(division);
             validateHasComma(parseDivision);
             String[] product = parseDivision.split(",");
+            validatePrice(Integer.parseInt(product[1]));
             products.add(new Product(product[0], Integer.parseInt(product[1]),
                 Integer.parseInt(product[2])));
         }
@@ -52,6 +53,12 @@ public class InputView {
     private void validateHasComma(String parseDivision) {
         if (!parseDivision.contains(",")) {
             throw new IllegalArgumentException("[ERROR] 구분자 콤마(,)가 없습니다.");
+        }
+    }
+
+    private void validatePrice(int price) {
+        if (price < 100 || !(price % 10 == 0)) {
+            throw new IllegalArgumentException("[ERROR] 상품 가격은 100원 이상, 10원으로 나누어 떨어져야 합니다.");
         }
     }
 }
