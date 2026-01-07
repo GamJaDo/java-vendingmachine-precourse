@@ -27,6 +27,7 @@ public class VendingMachineService {
     public int existenceProduct(String productName, List<Product> products) {
         for (Product product : products) {
             if (productName.equals(product.getName())) {
+                product.decreaseCount();
                 return product.getPrice();
             }
         }

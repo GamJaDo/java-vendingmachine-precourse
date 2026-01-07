@@ -27,6 +27,9 @@ public class InputMoney {
     }
 
     public void decreaseAmount(int productPrice) {
+        if (this.amount < productPrice) {
+            throw new IllegalArgumentException("[ERROR] 투입 금액이 해당 상품의 가격보다 적습니다.");
+        }
         this.amount -= productPrice;
     }
 }
